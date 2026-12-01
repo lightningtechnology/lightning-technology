@@ -1,0 +1,1358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LIGHTNING TECHNOLOGY — Roblox development, custom gameplay systems and interactive experiences.">
+  <meta name="theme-color" content="#080b18">
+
+  <title>LIGHTNING TECHNOLOGY | Roblox Development</title>
+
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #070a16;
+      --panel: rgba(13,20,41,.82);
+      --text: #f5f7ff;
+      --muted: #aab5d0;
+      --blue: #36bfff;
+      --purple: #9860ff;
+      --line: rgba(112,135,255,.24);
+      --glow: 0 0 28px rgba(91,94,255,.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #397fc4 #080d20;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(rgba(4,7,20,.48), rgba(4,7,20,.68)),
+        url("assets/images/hero-bg.jpg") center center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    body::-webkit-scrollbar {
+      width: 11px;
+    }
+
+    body::-webkit-scrollbar-track {
+      background: #080d20;
+      border-left: 1px solid rgba(54,191,255,.12);
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #36bfff, #7661ff);
+      border-radius: 20px;
+      border: 2px solid #080d20;
+    }
+
+    body::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #70d8ff, #987aff);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .wrap {
+      width: min(1160px,calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      width: 210px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: #c5cce0;
+      font-size: 13px;
+    }
+
+    .links a {
+      transition: .2s;
+    }
+
+    .links a:hover {
+      color: var(--blue);
+      text-shadow: 0 0 8px rgba(54,191,255,.4);
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 13px 20px;
+      border: 1px solid rgba(121,126,255,.65);
+      border-radius: 999px;
+      background: linear-gradient(100deg,#7545ed,#277be9);
+      box-shadow: 0 0 22px rgba(112,85,255,.25);
+      font-weight: 700;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(69,168,255,.35);
+    }
+
+    .btn.secondary {
+      background: rgba(8,12,28,.65);
+      box-shadow: none;
+    }
+
+    .btn img {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 4px rgba(75,190,255,.45));
+      transition: .2s;
+    }
+
+    .btn:hover img {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 6px rgba(75,190,255,.7));
+    }
+
+    .btn-arrow {
+      display: inline-block;
+      font-size: 21px;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 7px rgba(54,191,255,.65);
+      transition: .2s;
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      align-items: center;
+      gap: 24px;
+      padding: 60px 35px 54px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(112,135,255,.15);
+      border-radius: 22px;
+      margin-top: 24px;
+      background: linear-gradient(
+        90deg,
+        rgba(7,10,22,.55),
+        rgba(7,10,22,.2)
+      );
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #6edbff;
+      background: transparent;
+      border: none;
+      padding: 0;
+      border-radius: 0;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 8px rgba(54,191,255,.35);
+    }
+
+    .eyebrow-icon {
+      font-size: 24px;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 7px rgba(54,191,255,.8);
+    }
+
+    h1 {
+      font-family: Orbitron,sans-serif;
+      font-size: clamp(39px,6vw,70px);
+      line-height: 1.04;
+      letter-spacing: -2px;
+      margin: 22px 0 13px;
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(90deg,#fff 5%,#9d85ff 52%,#49caff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .tagline {
+      font-family: Orbitron,sans-serif;
+      font-size: clamp(12px,1.6vw,17px);
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .tagline b {
+      color: #a68bff;
+    }
+
+    .lead {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+      margin: 20px 0 26px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* HERO ART */
+
+    .hero-art {
+      height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .orb {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: radial-gradient(circle,rgba(60,160,255,.25),rgba(125,70,255,.12) 45%,transparent 70%);
+      filter: blur(8px);
+    }
+
+    .core {
+      width: min(100%,420px);
+      aspect-ratio: 1/1;
+      border: 1px solid rgba(91,163,255,.3);
+      border-radius: 36% 64% 58% 42% / 45% 42% 58% 55%;
+      background: linear-gradient(145deg,rgba(35,74,151,.24),rgba(79,42,145,.2));
+      box-shadow: inset 0 0 55px rgba(78,126,255,.12),0 0 35px rgba(74,103,255,.12);
+      transform: rotate(-8deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .core::before,
+    .core::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(78,190,255,.28);
+      border-radius: inherit;
+    }
+
+    .core::after {
+      inset: 38px;
+      border-color: rgba(173,112,255,.28);
+    }
+
+    .bigbolt {
+      width: 65%;
+      height: 65%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 9px rgba(75,189,255,.7)) drop-shadow(0 0 15px rgba(129,87,255,.35));
+      transform: rotate(8deg);
+      z-index: 1;
+    }
+
+    .float {
+      position: absolute;
+      padding: 12px 15px;
+      background: rgba(12,20,43,.88);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--glow);
+      font-size: 11px;
+      color: #dce8ff;
+    }
+
+    .float strong {
+      display: block;
+      color: #65d6ff;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .f1 {
+      top: 44px;
+      left: 0;
+    }
+
+    .f2 {
+      bottom: 48px;
+      right: 0;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 55px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-family: Orbitron,sans-serif;
+      font-size: 19px;
+      letter-spacing: 5px;
+      margin: 0 0 9px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* SERVICE CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: linear-gradient(145deg,rgba(17,29,57,.76),rgba(10,16,34,.82));
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 22px 18px;
+      min-height: 174px;
+      transition: .2s;
+    }
+
+    .card:hover,
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: rgba(91,190,255,.65);
+      box-shadow: var(--glow);
+    }
+
+    .ico {
+      width: 100%;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      margin-bottom: 12px;
+      overflow: visible;
+    }
+
+    .ico img {
+      width: 100%;
+      height: 100%;
+      max-width: 220px;
+      max-height: 140px;
+      object-fit: contain;
+      padding: 0;
+      filter: drop-shadow(0 0 5px rgba(54,191,255,.4));
+      transition: transform .25s, filter .25s;
+    }
+
+    .card:hover .ico img {
+      transform: scale(1.06);
+      filter: drop-shadow(0 0 7px rgba(54,191,255,.65));
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* TRUST FEATURES */
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 25px;
+    }
+
+    .trust-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      transition: .2s;
+    }
+
+    .trust-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .trust-item img {
+      width: 100%;
+      max-width: 240px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 5px rgba(54,191,255,.3));
+      transition: filter .2s;
+    }
+
+    .trust-item:hover img {
+      filter: drop-shadow(0 0 8px rgba(54,191,255,.5));
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: minmax(0,820px);
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      background: rgba(12,20,41,.82);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .2s;
+    }
+
+    .media {
+      aspect-ratio: 16/9;
+      background:
+        radial-gradient(circle at 50% 40%,rgba(86,101,255,.3),transparent 55%),
+        linear-gradient(135deg,#101d3a,#17102e);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #080b18;
+    }
+
+    .placeholder {
+      position: absolute;
+      text-align: center;
+      padding: 18px;
+      color: #cbd6f4;
+      pointer-events: none;
+    }
+
+    .placeholder .play {
+      width: 50px;
+      height: 50px;
+      border: 1px solid #70d5ff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      color: #fff;
+      font-size: 19px;
+      box-shadow: 0 0 12px rgba(58,179,255,.25);
+    }
+
+    .placeholder strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .placeholder small {
+      display: block;
+      color: #9eabc9;
+      margin-top: 5px;
+      font-size: 10px;
+    }
+
+    .project-info {
+      padding: 17px;
+    }
+
+    .project-info h3 {
+      font-size: 14px;
+      margin: 0 0 7px;
+    }
+
+    .project-info p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* PRICING */
+
+    .price {
+      color: #75d9ff !important;
+      font-family: Orbitron,sans-serif;
+      font-size: 20px !important;
+      font-weight: 800;
+      margin: 12px 0 !important;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .about-panel {
+      padding: 26px;
+      border-radius: 18px;
+      background: linear-gradient(145deg,rgba(20,32,64,.78),rgba(12,16,37,.84));
+      border: 1px solid var(--line);
+    }
+
+    .about-panel h3 {
+      font-family: Orbitron,sans-serif;
+      font-size: 17px;
+    }
+
+    .about-panel p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .ticks {
+      display: grid;
+      gap: 15px;
+      color: #dce5ff;
+      font-size: 12px;
+    }
+
+    .ticks span::before {
+      content: "✦";
+      color: #66d6ff;
+      margin-right: 10px;
+      text-shadow: 0 0 6px rgba(54,191,255,.4);
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding: 40px;
+      text-align: center;
+      border-radius: 22px;
+      border: 1px solid rgba(133,105,255,.35);
+      background:
+        radial-gradient(ellipse at 50% 0,rgba(110,68,255,.10),transparent 65%),
+        rgba(16,21,43,.82);
+      box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    }
+
+    .contact h2 {
+      font-family: Orbitron,sans-serif;
+      font-size: clamp(21px,3vw,30px);
+      margin: 0 0 12px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0 auto 22px;
+      max-width: 560px;
+    }
+
+    /* CONTACT IMAGE CARDS */
+
+    .contact-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 230px));
+      justify-content: center;
+      gap: 20px;
+      margin: 28px auto;
+    }
+
+    .contact-image-link {
+      min-height: 175px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8,14,31,.65);
+      border: 1px solid rgba(112,135,255,.22);
+      border-radius: 17px;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+    .contact-image-link:hover {
+      transform: translateY(-5px);
+      border-color: rgba(75,180,255,.65);
+      background: rgba(14,25,49,.9);
+    }
+
+    .contact-image-link img {
+      display: block;
+      width: 100%;
+      max-width: 195px;
+      height: 145px;
+      object-fit: contain;
+      filter: none;
+      transition: transform .22s ease;
+    }
+
+    .contact-image-link:hover img {
+      transform: scale(1.045);
+    }
+
+    /* DISCORD AND GMAIL CONTACT LINKS */
+
+    .social-contact {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 25px;
+    }
+
+    .social-link {
+      min-width: 190px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(112,135,255,.22);
+      background: rgba(8,14,31,.62);
+      color: #e7edff;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      border-color: rgba(75,180,255,.55);
+      background: rgba(16,28,53,.9);
+    }
+
+    .social-link img {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+    }
+
+    .contact-note {
+      font-size: 10px !important;
+      margin: 17px 0 0 !important;
+      color: #8491b1 !important;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 26px 0 35px;
+      border-top: 1px solid var(--line);
+      margin-top: 55px;
+      color: #8995b4;
+      font-size: 11px;
+      background: rgba(7,10,22,.25);
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .footer-logo {
+      width: 190px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:850px) {
+      .links {
+        gap: 15px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .hero-art {
+        height: 300px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:600px) {
+      .wrap {
+        width: min(100% - 28px,1160px);
+      }
+
+      .nav {
+        min-height: 70px;
+      }
+
+      .brand-logo {
+        width: 165px;
+      }
+
+      .links {
+        display: none;
+      }
+
+      .nav > .btn {
+        padding: 10px 13px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 42px 18px 20px;
+        min-height: 0;
+      }
+
+      .hero-art {
+        height: 260px;
+      }
+
+      .bigbolt {
+        width: 65%;
+        height: 65%;
+      }
+
+      .f1 {
+        left: 0;
+        top: 15px;
+      }
+
+      .f2 {
+        right: 0;
+        bottom: 15px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .card {
+        padding: 16px 13px;
+        min-height: 160px;
+      }
+
+      .ico {
+        height: 112px;
+      }
+
+      .ico img {
+        max-height: 108px;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .trust-item img {
+        max-width: 220px;
+        height: 125px;
+      }
+
+      .portfolio {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .contact {
+        padding: 27px 18px;
+      }
+
+      .contact-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .contact-image-link {
+        min-height: 135px;
+        padding: 9px;
+      }
+
+      .contact-image-link img {
+        height: 110px;
+      }
+
+      .social-contact {
+        flex-direction: column;
+      }
+
+      .social-link {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .foot {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .section {
+        padding: 38px 0;
+      }
+    }
+
+    @media(max-width:360px) {
+      .contact-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-image-link {
+        min-height: 145px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header class="wrap nav">
+
+    <a class="brand" href="#home">
+      <img
+        src="assets/images/logo.png"
+        alt="LIGHTNING TECHNOLOGY"
+        class="brand-logo">
+    </a>
+
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn secondary" href="#contact">
+      Get a Quote <span class="btn-arrow">↗</span>
+    </a>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="wrap hero" id="home">
+
+      <div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-icon">⚡</span>
+          ROBLOX DEVELOPMENT
+        </div>
+
+        <h1>
+          LIGHTNING
+          <span>TECHNOLOGY</span>
+        </h1>
+
+        <div class="tagline">
+          POWERING IDEAS. <b>BUILDING WORLDS.</b>
+        </div>
+
+        <p class="lead">
+          Custom Roblox systems, engaging gameplay mechanics and practical development solutions for your next game.
+        </p>
+
+        <div class="actions">
+
+          <a class="btn" href="#contact">
+            Get a Custom Quote <span class="btn-arrow">→</span>
+          </a>
+
+          <a class="btn secondary" href="#portfolio">
+            Explore Our Work <span class="btn-arrow">↓</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-art">
+
+        <div class="orb"></div>
+
+        <div class="core">
+
+          <img
+            src="assets/images/logo-icon.png"
+            alt="Lightning Technology Icon"
+            class="bigbolt">
+
+        </div>
+
+        <div class="float f1">
+          <strong>ROBLOX STUDIO</strong>
+          Luau · Gameplay · Systems
+        </div>
+
+        <div class="float f2">
+          <strong>BUILT WITH PURPOSE</strong>
+          Ideas into working features
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TRUST FEATURES -->
+
+    <section class="wrap section">
+
+      <div class="trust-grid">
+
+        <div class="trust-item">
+          <img src="assets/images/high-quality.png" alt="High Quality">
+        </div>
+
+        <div class="trust-item">
+          <img src="assets/images/reliable.png" alt="Reliable">
+        </div>
+
+        <div class="trust-item">
+          <img src="assets/images/global-market.png" alt="Global Market">
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="wrap section" id="services">
+
+      <div class="section-head">
+        <h2>OUR SERVICES</h2>
+        <p>Focused development support for Roblox experiences.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+
+          <div class="ico">
+            <img src="assets/images/resource-system.png" alt="Resource Systems">
+          </div>
+
+          <p>
+            Tree chopping, mining and resource collection mechanics.
+          </p>
+
+        </article>
+
+        <article class="card">
+
+          <div class="ico">
+            <img src="assets/images/basic-system.png" alt="Inventory Systems">
+          </div>
+
+          <p>
+            Basic item storage, collection and inventory features.
+          </p>
+
+        </article>
+
+        <article class="card">
+
+          <div class="ico">
+            <img src="assets/images/bug-fixing.png" alt="Bug Fixing">
+          </div>
+
+          <p>
+            Debugging, troubleshooting and improvements to existing scripts.
+          </p>
+
+        </article>
+
+        <article class="card">
+
+          <div class="ico">
+            <img src="assets/images/custom-development.png" alt="Custom Development">
+          </div>
+
+          <p>
+            Interactive features and custom mechanics for your game.
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section class="wrap section" id="portfolio">
+
+      <div class="section-head">
+        <h2>OUR PORTFOLIO</h2>
+        <p>A look at systems and gameplay developed in Roblox Studio.</p>
+      </div>
+
+      <div class="portfolio">
+
+        <article class="project">
+
+          <div class="media">
+
+            <video
+              controls
+              preload="metadata"
+              playsinline
+              data-video="assets/videos/zombiefrontier-showcase.mp4">
+            </video>
+
+            <div class="placeholder">
+
+              <div class="play">▶</div>
+
+              <strong>ZOMBIEFRONTIER — COMPLETE SHOWCASE</strong>
+
+              <small>
+                Add your video: zombiefrontier-showcase.mp4
+              </small>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <h3>ZombieFrontier — Complete Showcase</h3>
+
+            <p>
+              Survival gameplay, resource gathering, tree chopping, rock mining and custom systems.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PRICING -->
+
+    <section class="wrap section" id="pricing">
+
+      <div class="section-head">
+        <h2>SERVICE PRICING</h2>
+        <p>Affordable Roblox development services.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+
+          <h3>Bug Fixing</h3>
+
+          <p class="price">$10–15</p>
+
+          <p>Script debugging and small fixes.</p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Basic Systems</h3>
+
+          <p class="price">$20–40</p>
+
+          <p>Simple gameplay systems.</p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Resource Systems</h3>
+
+          <p class="price">$40–75</p>
+
+          <p>Mining, tree chopping and gathering.</p>
+
+        </article>
+
+        <article class="card">
+
+          <h3>Custom Development</h3>
+
+          <p class="price">Custom Quote</p>
+
+          <p>Pricing based on project complexity.</p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="wrap section" id="about">
+
+      <div class="section-head">
+        <h2>ABOUT LIGHTNING</h2>
+        <p>Independent Roblox development with a focus on practical systems.</p>
+      </div>
+
+      <div class="about">
+
+        <div class="about-panel">
+
+          <h3>SMALL DETAILS. SOLID SYSTEMS.</h3>
+
+          <p>
+            LIGHTNING TECHNOLOGY is an independent development brand focused on Roblox Studio scripting, gameplay features and system improvements. Each project starts with a clear scope and realistic delivery plan.
+          </p>
+
+        </div>
+
+        <div class="ticks">
+
+          <span>Clear project requirements before work begins</span>
+          <span>Scope and price agreed in advance</span>
+          <span>Testing before delivery</span>
+          <span>Custom quotes based on project complexity</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="wrap section" id="contact">
+
+      <div class="contact">
+
+        <h2>LET'S CREATE SOMETHING GREAT.</h2>
+
+        <p>
+          Have a Roblox project in mind? Tell us what you need. We'll discuss the requirements, scope, timeline and a custom quote.
+        </p>
+
+        <!-- LARGE IMAGE BUTTONS -->
+
+        <div class="contact-actions">
+
+          <a
+            class="contact-image-link"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=frcode.contact@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Discuss Project by Email">
+
+            <img
+              src="assets/images/discuss-project.png"
+              alt="Discuss Project">
+
+          </a>
+
+          <a
+            class="contact-image-link"
+            href="#portfolio"
+            aria-label="Learn More and Explore Our Work">
+
+            <img
+              src="assets/images/learn-more.png"
+              alt="Learn More">
+
+          </a>
+
+        </div>
+
+        <!-- DISCORD AND GMAIL -->
+
+        <div class="social-contact">
+
+          <a
+            class="social-link"
+            href="https://discord.com/users/800711615435112498"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/images/discord.png"
+              alt="Discord">
+
+            <span>Discord: skyranty</span>
+
+          </a>
+
+          <a
+            class="social-link"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=frcode.contact@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <img
+              src="assets/images/gmail.png"
+              alt="Gmail">
+
+            <span>Email Us</span>
+
+          </a>
+
+        </div>
+
+        <p class="contact-note">
+          Contact us by email or Discord to discuss your project.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="wrap foot">
+
+      <img
+        src="assets/images/logo-white.png"
+        alt="LIGHTNING TECHNOLOGY"
+        class="footer-logo">
+
+      <span>
+        INNOVATION &nbsp; • &nbsp; CREATIVITY &nbsp; • &nbsp; DEVELOPMENT
+      </span>
+
+      <span>
+        © 2026 LIGHTNING TECHNOLOGY
+      </span>
+
+    </div>
+
+  </footer>
+
+  <!-- VIDEO SCRIPT -->
+
+  <script>
+
+    document.querySelectorAll("video[data-video]").forEach(video => {
+
+      const path = video.dataset.video;
+      const placeholder = video.parentElement.querySelector(".placeholder");
+
+      video.src = path;
+
+      video.addEventListener("loadeddata", () => {
+        placeholder.style.display = "none";
+      });
+
+      video.addEventListener("error", () => {
+        video.style.display = "none";
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
